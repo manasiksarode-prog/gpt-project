@@ -1,0 +1,10 @@
+*.exe
+*.mkv
+*.zip
+*.tar.gz
+.DS_Store
+desktop.ini
+HiESD-main/
+flowgorithm-2.8.0-setup/
+Online\ C++\ Compiler\ -\ Programiz_files/
+php-8.4.12/

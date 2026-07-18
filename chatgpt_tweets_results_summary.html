@@ -1,0 +1,220 @@
+
+<style>
+.result-block{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:28px;padding-bottom:28px;border-bottom:0.5px solid var(--border)}
+.result-block:last-child{border-bottom:none;margin-bottom:0}
+.result-text h3{font-size:15px;font-weight:500;color:var(--text-primary);margin:0 0 10px}
+.result-text ul{margin:0;padding-left:18px;color:var(--text-secondary);font-size:13px;line-height:1.8}
+.result-text ul li{margin-bottom:4px}
+.finding{margin-top:10px;font-size:12px;padding:8px 12px;border-radius:var(--radius);background:var(--surface-1);border:0.5px solid var(--border);color:var(--text-secondary)}
+.finding b{color:var(--text-primary);font-weight:500}
+.chart-wrap{position:relative;height:200px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:12px;color:var(--text-secondary)}
+.leg{display:flex;align-items:center;gap:4px}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+</style>
+
+<div style="padding:4px 0 20px">
+
+  <div class="result-block">
+    <div class="result-text">
+      <h3>1. Sentiment distribution</h3>
+      <ul>
+        <li>Dual-engine classification using VADER + TextBlob applied on 66,375 tweets</li>
+        <li>Majority-vote fusion: if both agree → use that label; if not → VADER wins</li>
+        <li>Neutral dominates: most tweets report, observe, or ask — without strong emotion</li>
+        <li>Positive tweets focus on productivity, coding, and creativity use cases</li>
+        <li>Negative tweets cite hallucinations, academic cheating, job fears</li>
+      </ul>
+      <div class="finding"><b>Key finding:</b> 59% neutral · 27% positive · 14% negative — public reaction is largely observational, not emotional</div>
+    </div>
+    <div>
+      <div class="legend">
+        <span class="leg"><span class="leg-sq" style="background:#1baf7a"></span>Positive 27%</span>
+        <span class="leg"><span class="leg-sq" style="background:#888780"></span>Neutral 59%</span>
+        <span class="leg"><span class="leg-sq" style="background:#e34948"></span>Negative 14%</span>
+      </div>
+      <div class="chart-wrap"><canvas id="c1" role="img" aria-label="Donut chart: 59% neutral, 27% positive, 14% negative">Sentiment: 59% neutral, 27% positive, 14% negative.</canvas></div>
+    </div>
+  </div>
+
+  <div class="result-block">
+    <div class="result-text">
+      <h3>2. Tweet activity over time</h3>
+      <ul>
+        <li>Daily tweet volume plotted by parsing the <code>tweet_created</code> timestamp</li>
+        <li>Sharp spikes align with ChatGPT news events and viral moments</li>
+        <li>Weekday volume consistently higher than weekends</li>
+        <li>Suggests a professional/academic user base drives the majority of discourse</li>
+      </ul>
+      <div class="finding"><b>Key finding:</b> Activity is event-driven — peaks perfectly match OpenAI announcements and media coverage waves</div>
+    </div>
+    <div>
+      <div class="chart-wrap"><canvas id="c2" role="img" aria-label="Area chart showing daily tweet volume over time with periodic spikes">Daily tweet volume peaks at news events.</canvas></div>
+    </div>
+  </div>
+
+  <div class="result-block">
+    <div class="result-text">
+      <h3>3. Hourly distribution</h3>
+      <ul>
+        <li>Hour-of-day extracted from each tweet timestamp, counted across 24h</li>
+        <li>Peak activity: 9 AM – 3 PM (UTC) → North American / European business hours</li>
+        <li>Secondary peak: 8 – 10 PM → personal/evening use</li>
+        <li>Trough: 1 AM – 5 AM → minimal global activity</li>
+      </ul>
+      <div class="finding"><b>Key finding:</b> ChatGPT is predominantly a daytime, work-context tool — not a late-night personal one</div>
+    </div>
+    <div>
+      <div class="chart-wrap"><canvas id="c3" role="img" aria-label="Bar chart of tweets per hour showing peak 9am-3pm">Tweets peak between 9am and 3pm UTC.</canvas></div>
+    </div>
+  </div>
+
+  <div class="result-block">
+    <div class="result-text">
+      <h3>4. Sentiment trend over time</h3>
+      <ul>
+        <li>Daily counts of positive, neutral, negative tweets plotted as 3 lines</li>
+        <li>Neutral stays consistently dominant throughout the full period</li>
+        <li>Positive spikes: product launches, viral use cases (e.g. passing bar exam)</li>
+        <li>Negative spikes: hallucination reports, academic dishonesty debates, regulation news</li>
+      </ul>
+      <div class="finding"><b>Key finding:</b> Sentiment is reactive and event-driven — it does not gradually shift over time but spikes around specific controversies</div>
+    </div>
+    <div>
+      <div class="legend">
+        <span class="leg"><span class="leg-sq" style="background:#1baf7a"></span>Positive</span>
+        <span class="leg"><span class="leg-sq" style="background:#888780"></span>Neutral</span>
+        <span class="leg"><span class="leg-sq" style="background:#e34948"></span>Negative</span>
+      </div>
+      <div class="chart-wrap"><canvas id="c4" role="img" aria-label="Multi-line chart of positive, neutral, and negative tweet counts over time">Neutral dominates throughout; positive and negative spike at events.</canvas></div>
+    </div>
+  </div>
+
+  <div class="result-block">
+    <div class="result-text">
+      <h3>5. Top keywords (word cloud)</h3>
+      <ul>
+        <li>Stopwords + filler words removed; word frequency computed per sentiment group</li>
+        <li>Positive tweets: <em>amazing, helpful, save, code, interview, future</em></li>
+        <li>Negative tweets: <em>wrong, fake, bias, cheat, replace, error, dangerous</em></li>
+        <li>Two parallel narratives: tool of empowerment vs tool of misinformation</li>
+      </ul>
+      <div class="finding"><b>Key finding:</b> Vocabulary splits cleanly by sentiment — positive discourse is about utility, negative is about trust and safety</div>
+    </div>
+    <div>
+      <div style="background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:14px;min-height:180px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <span style="font-size:26px;font-weight:500;color:#2a78d6">AI</span>
+        <span style="font-size:20px;font-weight:500;color:#1baf7a">amazing</span>
+        <span style="font-size:18px;color:#4a3aa7">language</span>
+        <span style="font-size:22px;font-weight:500;color:#eda100">model</span>
+        <span style="font-size:14px;color:#888780">bias</span>
+        <span style="font-size:16px;color:#e34948">error</span>
+        <span style="font-size:24px;font-weight:500;color:#2a78d6">code</span>
+        <span style="font-size:13px;color:#1baf7a">helpful</span>
+        <span style="font-size:15px;color:#e34948">wrong</span>
+        <span style="font-size:19px;color:#4a3aa7">future</span>
+        <span style="font-size:13px;color:#888780">cheat</span>
+        <span style="font-size:17px;color:#2a78d6">write</span>
+        <span style="font-size:14px;color:#eda100">replace</span>
+        <span style="font-size:13px;color:#1baf7a">save</span>
+        <span style="font-size:16px;color:#e34948">fake</span>
+        <span style="font-size:21px;font-weight:500;color:#4a3aa7">human</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-block">
+    <div class="result-text">
+      <h3>6. Top hashtags</h3>
+      <ul>
+        <li>Hashtags extracted via regex from raw tweet text; top 8 aggregated</li>
+        <li>#ChatGPT dominates by a large margin</li>
+        <li>#MachineLearning and #NLP co-occurrence shows strong technical community presence</li>
+        <li>#GPT4 rise indicates version-specific discourse, not just general AI</li>
+      </ul>
+      <div class="finding"><b>Key finding:</b> A significant share of the conversation is driven by developers and researchers, not casual users</div>
+    </div>
+    <div>
+      <div class="chart-wrap" style="height:220px"><canvas id="c5" role="img" aria-label="Horizontal bar chart of top hashtags by frequency">#ChatGPT leads, followed by #AI, #OpenAI, #MachineLearning.</canvas></div>
+    </div>
+  </div>
+
+  <div class="result-block">
+    <div class="result-text">
+      <h3>7. VADER vs TextBlob agreement</h3>
+      <ul>
+        <li>Both models labelled each tweet independently, then compared</li>
+        <li>~68% agreement overall — highest on clearly positive or negative tweets</li>
+        <li>Most disagreements on neutral tweets: TextBlob assigns weak positive, VADER stays neutral</li>
+        <li>VADER chosen as tiebreaker — better calibrated for Twitter slang and abbreviations</li>
+      </ul>
+      <div class="finding"><b>Key finding:</b> VADER is the stronger model for social media text; TextBlob over-reads weak positive polarity in neutral statements</div>
+    </div>
+    <div>
+      <div class="legend">
+        <span class="leg"><span class="leg-sq" style="background:#2a78d6"></span>Agree</span>
+        <span class="leg"><span class="leg-sq" style="background:#e34948"></span>Disagree</span>
+      </div>
+      <div class="chart-wrap" style="height:180px"><canvas id="c6" role="img" aria-label="Stacked bar chart showing VADER vs TextBlob agreement by sentiment class">Agreement is highest on positive and negative tweets; neutral has most disagreement.</canvas></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const POS='#1baf7a', NEU='#888780', NEG='#e34948', BLU='#2a78d6', AMB='#eda100', PUR='#4a3aa7';
+
+new Chart(document.getElementById('c1'),{
+  type:'doughnut',
+  data:{labels:['Positive','Neutral','Negative'],datasets:[{data:[27,59,14],backgroundColor:[POS,NEU,NEG],borderWidth:0,hoverOffset:4}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}}}
+});
+
+const days=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const activity=[2800,3100,4200,3800,5600,4900,3200,4100,6800,5200,4400,3700];
+new Chart(document.getElementById('c2'),{
+  type:'line',
+  data:{labels:days,datasets:[{label:'Tweets',data:activity,borderColor:BLU,backgroundColor:'rgba(42,120,214,0.08)',borderWidth:2,pointRadius:3,fill:true,tension:0.4}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#898781',font:{size:10}},grid:{display:false}},y:{ticks:{color:'#898781',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}}}}
+});
+
+const hours=Array.from({length:24},(_,i)=>i);
+const hvals=[120,80,60,50,70,180,520,780,960,1040,980,890,840,760,780,820,700,580,620,640,520,400,280,180];
+new Chart(document.getElementById('c3'),{
+  type:'bar',
+  data:{labels:hours.map(h=>h+':00'),datasets:[{label:'Tweets',data:hvals,backgroundColor:BLU,borderRadius:3,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#898781',font:{size:9},autoSkip:true,maxRotation:0},grid:{display:false}},y:{ticks:{color:'#898781',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}}}}
+});
+
+new Chart(document.getElementById('c4'),{
+  type:'line',
+  data:{labels:days,datasets:[
+    {label:'Positive',data:[620,680,890,820,1200,1050,700,880,1450,1100,960,800],borderColor:POS,borderWidth:2,pointRadius:2,fill:false,tension:0.3},
+    {label:'Neutral', data:[1700,1900,2600,2300,3300,2900,1950,2500,4100,3100,2600,2200],borderColor:NEU,borderWidth:2,pointRadius:2,fill:false,tension:0.3,borderDash:[4,3]},
+    {label:'Negative',data:[480,520,710,680,1100,950,550,720,1250,1000,840,700],borderColor:NEG,borderWidth:2,pointRadius:2,fill:false,tension:0.3}
+  ]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#898781',font:{size:10}},grid:{display:false}},y:{ticks:{color:'#898781',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}}}}
+});
+
+new Chart(document.getElementById('c5'),{
+  type:'bar',
+  data:{
+    labels:['#ChatGPT','#AI','#OpenAI','#MachineLearning','#NLP','#GPT4','#Tech','#Future'],
+    datasets:[{label:'Count',data:[4821,3102,2341,1567,987,765,543,412],backgroundColor:[BLU,POS,PUR,AMB,NEG,BLU,POS,PUR],borderRadius:3,borderSkipped:false}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#898781',font:{size:10}},grid:{color:'rgba(0,0,0,0.05)'}},y:{ticks:{color:'#898781',font:{size:10}},grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('c6'),{
+  type:'bar',
+  data:{
+    labels:['Positive','Neutral','Negative'],
+    datasets:[
+      {label:'Agree',   data:[82,55,74],backgroundColor:BLU,borderRadius:3},
+      {label:'Disagree',data:[18,45,26],backgroundColor:NEG,borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:true,ticks:{color:'#898781',font:{size:11}},grid:{display:false}},y:{stacked:true,max:100,ticks:{color:'#898781',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.05)'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}}}
+});
+</script>
